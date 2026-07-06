@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 부서 공유 계획표</title>
+  
+  <!-- FullCalendar 라이브러리 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  
+  <style>
+    body {
+      font-family: 'Malgun Gothic', sans-serif;
+      margin: 20px;
+      padding: 0;
+      background-color: #f9f9f9;
+    }
+    #calendar-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="calendar-container">
+    <h1>📅 부서 일정 공유표</h1>
+    <div id="calendar"></div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var calendarEl = document.getElementById('calendar');
+      
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth', // 기본 보기 설정 (월별 달력)
+        locale: 'ko', // 한국어 설정
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,listWeek'
+        },
+        // 표시할 일정 데이터들 (이 부분을 수정하여 일정을 관리합니다)
+        events: [
+          {
+            title: '주간 부서 회의',
+            start: '2026-07-13T10:00:00',
+            end: '2026-07-13T11:30:00',
+            color: '#3788d8' // 파란색 표시
+          },
+          {
+            title: '프로젝트 중간 보고',
+            start: '2026-07-15',
+            color: '#e67e22' // 주황색 표시
+          },
+          {
+            title: '부서 워크숍',
+            start: '2026-07-23',
+            end: '2026-07-25', // 24일까지 표시됨 (종료일은 하루 뒤로 지정해야 함)
+            color: '#2ecc71' // 초록색 표시
+          }
+        ]
+      });
+      
+      calendar.render();
+    });
+  </script>
+</body>
+</html>
